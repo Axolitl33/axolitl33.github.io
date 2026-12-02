@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodeKids – Apprends à coder avec le robot</title>
+<style>
+:root{--bg:#ecf4ff;--card:#fff;--tx:#28324f;--mut:#78829a;--bd:#c8d2e6;--a:#c8ebc8;--b:#b8e0be;--w:#69554f;--blue:#3478f6;--org:#f58c1e;--grn:#2eaa5a;--pur:#8e54e9;--red:#d73c3c;--gold:#ffc400;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a2b;--card:#1f2740;--tx:#e8ecf8;--mut:#9aa6c4;--bd:#34406a;--a:#2f4a3a;--b:#2a4234;--w:#8a7068}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a2b;--card:#1f2740;--tx:#e8ecf8;--mut:#9aa6c4;--bd:#34406a;--a:#2f4a3a;--b:#2a4234;--w:#8a7068}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+main{max-width:1060px;margin:0 auto;padding:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:700;color:#fff;background:var(--mut)}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover{filter:brightness(1.1)}
+.blue{background:var(--blue)}.org{background:var(--org)}.grn{background:var(--grn)}.pur{background:var(--pur)}.red{background:var(--red)}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);color:var(--blue);margin:8px 0 0;text-align:center}
+.sub{text-align:center;margin:4px 0 20px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.lv{background:var(--card);color:var(--tx);border:3px solid var(--blue);display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px}
+.lv b{font-size:2rem}.lv span{font-size:.85rem}.lv em{font-style:normal;color:var(--gold);letter-spacing:2px}
+.lv.done{border-color:var(--grn)}.lv:disabled{border-color:var(--bd)}.lv:disabled em{color:var(--mut);font-size:.8rem;letter-spacing:0}
+.bar{height:26px;background:var(--bd);border-radius:13px;overflow:hidden;margin:22px 0 8px}.bar i{display:block;height:100%;background:var(--grn);width:0;transition:width .4s}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.top h2{margin:0;font-size:clamp(1.2rem,4vw,1.7rem)}
+.game{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:860px){.game{grid-template-columns:minmax(0,1fr) 340px}}
+.box{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px}
+.board{position:relative;display:grid;container-type:inline-size;width:100%;max-width:600px;margin:0 auto 12px;border:3px solid var(--tx);border-radius:12px;overflow:hidden}
+.cell{display:grid;place-items:center;font-size:calc(55cqw/var(--c));position:relative}
+.cell.a{background:var(--a)}.cell.b{background:var(--b)}.cell.w{background:var(--w)}
+.st{position:absolute;inset:0;display:grid;place-items:center}
+#bot{position:absolute;display:grid;place-items:center;font-size:calc(55cqw/var(--c));transition:left .3s,top .3s}
+.dir{position:absolute;inset:0;transition:transform .3s}.dir::before{content:"▲";position:absolute;top:-3%;left:50%;transform:translateX(-50%);font-size:.4em;color:var(--gold);text-shadow:0 0 2px #000}
+#bot.bump{animation:sh .4s;filter:drop-shadow(0 0 6px var(--red))}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#msg{font-weight:700;min-height:1.5em;margin:8px 0 0}.bad{color:var(--red)}.ok{color:var(--grn)}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+h3{margin:8px 0 4px;font-size:1.05rem;display:flex;justify-content:space-between}
+#prog{min-height:120px;max-height:340px;overflow:auto;border:3px solid var(--bd);border-radius:12px;padding:8px;background:var(--bg)}
+#prog.act{border-color:var(--gold)}
+.blk{border-radius:10px;padding:7px 10px;margin-bottom:6px;color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.blk button{background:none;padding:2px 8px;border-radius:6px}
+.blk.F{background:var(--blue)}.blk.L{background:var(--org)}.blk.R{background:var(--grn)}
+.blk.X{background:var(--pur);display:block}.rh{display:flex;justify-content:space-between;align-items:center}
+.rh span button{background:#fff;color:var(--pur);padding:0 8px;border-radius:6px}
+.body{background:rgba(255,255,255,.82);color:#4a2a8a;border:2px solid #6e3cbe;border-radius:10px;padding:6px;margin-top:6px}
+.body.act{border:3px solid var(--gold)}.body i,.empty{color:var(--mut);font-weight:400}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal{background:var(--card);border-radius:18px;padding:24px;max-width:380px;text-align:center}
+.modal .s{font-size:2.6rem;color:var(--gold);letter-spacing:4px}
+</style>
+</head>
+<body>
+<main>
+<section id="menu">
+  <h1>🤖 CodeKids</h1>
+  <p class="sub">Apprends à coder en guidant le robot jusqu’au drapeau !</p>
+  <div class="grid" id="grid"></div>
+  <div class="bar" id="bar"><i></i></div>
+  <p id="pg" style="text-align:center;font-weight:700;margin:0"></p>
+  <div class="row"><button class="grn" id="play" style="font-size:1.2rem">Jouer</button><button id="rz">Réinitialiser la progression</button></div>
+</section>
+
+<section id="game" hidden>
+  <div class="top"><h2 id="gt"></h2><button id="home">Menu</button></div>
+  <div class="game">
+    <div class="box">
+      <div class="board" id="board"></div>
+      <div><b>Mission :</b> <span id="ms"></span></div>
+      <p id="msg"></p>
+    </div>
+    <div class="box">
+      <h3>Blocs disponibles</h3>
+      <div class="pal">
+        <button class="blue" data-add="F">↑ Avancer</button>
+        <button class="org" data-add="L">↺ Gauche</button>
+        <button class="grn" data-add="R">↻ Droite</button>
+        <button class="pur" data-add="X" id="rep">Répéter</button>
+      </div>
+      <h3>Ton programme <span id="cnt" style="color:var(--mut)"></span></h3>
+      <div style="font-size:.8rem;color:var(--mut);margin-bottom:4px" id="scope"></div>
+      <div id="prog"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="pur" id="exit" style="flex:1 1 100%">↩ Sortir de la boucle</button>
+        <button class="grn" id="run" style="flex:1 1 100%;font-size:1.2rem">▶ LANCER</button>
+        <button class="org" id="reset">Recommencer</button>
+        <button class="red" id="clear">Tout effacer</button>
+        <button class="blue" id="hint">Indice</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="ov" id="ov" hidden><div class="modal" id="modal"></div></div>
+
+<script>
+const L=[
+{t:"Premiers pas",m:"Amène le robot jusqu’au drapeau !",h:"Un programme est une liste d’ordres exécutés dans l’ordre. Clique plusieurs fois sur « Avancer ».",map:[".....","S...F","....."],max:6,par:4},
+{t:"Tourne !",m:"Contourne les murs : utilise les blocs pour tourner.",h:"Avance jusqu’au bout de la ligne, tourne à droite, puis avance encore.",map:["S...",".##.","...F"],max:10,par:6},
+{t:"Les étoiles",m:"Ramasse toutes les étoiles, puis va jusqu’au drapeau !",h:"Passe sur les 2 étoiles. Le mur au milieu t’oblige à faire un détour.",map:["S*..",".#..","..*F"],max:12,par:7},
+{t:"Répète !",m:"Le couloir est long, mais tu n’as que 4 blocs au maximum !",h:"Utilise « Répéter » : mets « Avancer » dedans, puis règle le nombre de fois avec + et −.",map:["#########","S*.*.*.*F","#########"],rep:1,max:4,par:2},
+{t:"Escalier",m:"Monte l’escalier jusqu’au drapeau en ramassant les étoiles.",h:"Le robot refait toujours le même motif : avancer, tourner à droite, avancer, tourner à gauche. Répète-le 4 fois !",map:["S.###",".*.##","##*.#","###*.","####F"],rep:1,max:8,par:5},
+{t:"Tour du jardin",m:"Fais le tour du jardin, ramasse les étoiles et arrête-toi sur le drapeau.",h:"Pour chaque côté : avancer 4 fois, puis tourner à droite. Il y a 3 côtés à parcourir !",map:["S...*",".###.",".###.",".###.","F...*"],rep:1,max:9,par:6},
+{t:"Deux boucles",m:"Un long chemin en forme de L. Tu n’as que 7 blocs !",h:"Tu peux utiliser plusieurs « Répéter ». Pour sortir d’une boucle, clique sur « Sortir de la boucle ».",map:["S.*..*","#####.","#####*","#####.","#####F"],rep:1,max:7,par:5},
+{t:"Bug !",m:"Ce programme est cassé ! Lance-le, observe où le robot se trompe, puis répare-le.",h:"Un « bug » est une erreur dans un programme. Ici, il y a un bloc en trop : clique sur ✕ pour le supprimer.",map:["S.*##","##.##","##*.F"],max:10,par:8,pre:"FFRFFFLFF"},
+{t:"Escalier géant",m:"Un escalier avec de grandes marches. Trouve le bon motif !",h:"Le motif est : avancer 2 fois, tourner à droite, avancer, tourner à gauche. Combien de fois le répéter ?",map:["S.*####","##.*.##","####.*.","######F"],rep:1,max:9,par:6},
+{t:"Boss final",m:"Dernier défi ! Utilise une boucle DANS une boucle (5 blocs maximum).",h:"Fais une boucle ×3. Dedans, mets une autre boucle ×5 avec « Avancer ». Puis clique sur l’en-tête de la grande boucle pour y ajouter « Tourner à droite ».",map:["S....*",".####.",".####.",".####.",".####.","F....*"],rep:1,max:5,par:4}
+];
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const DX=[0,1,0,-1],DY=[-1,0,1,0],NAME={F:"↑ Avancer",L:"↺ Tourner à gauche",R:"↻ Tourner à droite"};
+let st=new Array(L.length).fill(0);
+try{const s=JSON.parse(localStorage.getItem("codekids"));if(Array.isArray(s))s.forEach((v,i)=>{if(i<st.length)st[i]=Math.max(0,Math.min(3,+v||0))})}catch(e){}
+const save=()=>{try{localStorage.setItem("codekids",JSON.stringify(st))}catch(e){}};
+let lv,li,prog,act,busy,bx,by,bd,ang,got,uid,tok=0,total;
+
+function show(id){$("#menu").hidden=id!="menu";$("#game").hidden=id!="game";$("#ov").hidden=true}
+function menu(){
+  show("menu");tok++;
+  $("#grid").innerHTML=L.map((l,i)=>{const lock=i&&!st[i-1];
+    return `<button class="lv ${st[i]?"done":""}" data-i="${i}" ${lock?"disabled":""}><b>${i+1}</b><span>${l.t}</span><em>${lock?"Verrouillé":"★".repeat(st[i])+"☆".repeat(3-st[i])}</em></button>`}).join("");
+  const d=st.filter(x=>x).length,tot=st.reduce((a,b)=>a+b,0);
+  $("#bar i").style.width=d*100/L.length+"%";
+  $("#pg").textContent=`${d} / ${L.length} niveaux · ${tot} / ${3*L.length} étoiles`;
+  $("#play").textContent=d?`Continuer (niveau ${Math.min(d+1,L.length)})`:"Jouer";
+}
+$("#grid").onclick=e=>{const b=e.target.closest("[data-i]");if(b&&!b.disabled)start(+b.dataset.i)};
+$("#play").onclick=()=>{const n=st.findIndex(x=>!x);start(n<0?L.length-1:n)};
+$("#rz").onclick=()=>{if(confirm("Effacer toute la progression ?")){st.fill(0);save();menu()}};
+$("#home").onclick=menu;
+
+function say(t,c){const m=$("#msg");m.textContent=t;m.className=c||""}
+function walk(l,f){for(const b of l){f(b,l);if(b.k=="X")walk(b.b,f)}}
+function find(id){let r=null;walk(prog,b=>{if(b.id==id)r=b});return r}
+function owner(o){let r=null;walk(prog,b=>{if(b.k=="X"&&b.b.includes(o))r=b});return r}
+function count(l){let n=0;walk(l,()=>n++);return n}
+
+function start(i){
+  li=i;lv=L[i];tok++;busy=false;act=null;uid=1;prog=[];
+  [...(lv.pre||"")].forEach(c=>prog.push({id:uid++,k:c}));
+  show("game");
+  $("#gt").textContent=`Niveau ${i+1} : ${lv.t}`;$("#ms").textContent=lv.m;
+  $("#rep").hidden=$("#exit").hidden=!lv.rep;
+  const R=lv.map.length,C=lv.map[0].length,b=$("#board");
+  b.style.setProperty("--c",C);b.style.aspectRatio=C+"/"+R;b.style.gridTemplateColumns=`repeat(${C},1fr)`;
+  let h="";total=0;
+  for(let y=0;y<R;y++)for(let x=0;x<C;x++){const ch=lv.map[y][x];if(ch=="*")total++;
+    h+=`<div class="cell ${ch=="#"?"w":(x+y)%2?"a":"b"}">${ch=="#"?"🧱":ch=="F"?"🏁":""}${ch=="*"?`<span class="st" id="s${x}_${y}">⭐</span>`:""}</div>`}
+  b.innerHTML=h+`<div id="bot"><div class="dir"></div>🤖</div>`;
+  reset();draw();
+  say(lv.pre?"Ce programme a un bug ! Clique sur Lancer pour voir ce qui se passe.":"Clique sur les blocs pour construire ton programme, puis sur Lancer.");
+}
+function reset(){
+  lv.map.forEach((r,y)=>{const x=r.indexOf("S");if(x>=0){bx=x;by=y}});
+  bd=1;ang=90;got=new Set();
+  document.querySelectorAll(".st").forEach(e=>e.style.display="");
+  $("#bot").classList.remove("bump");place();
+}
+function place(){
+  const R=lv.map.length,C=lv.map[0].length,s=$("#bot").style;
+  s.left=bx*100/C+"%";s.top=by*100/R+"%";s.width=100/C+"%";s.height=100/R+"%";
+  $(".dir").style.transform=`rotate(${ang}deg)`;
+}
+
+function view(b,o){
+  if(b.k!="X")return `<div class="blk ${b.k}" data-sel="${o?o.id:0}"><span>${NAME[b.k]}</span><button data-del="${b.id}">✕</button></div>`;
+  return `<div class="blk X" data-sel="${b.id}"><div class="rh"><span>Répéter <button data-m="${b.id}">−</button> <b>${b.n}</b> <button data-p="${b.id}">+</button> fois</span><button data-del="${b.id}">✕</button></div>
+  <div class="body ${act===b?"act":""}" data-sel="${b.id}">${b.b.length?b.b.map(c=>view(c,b)).join(""):"<i>Ajoute des blocs ici</i>"}</div></div>`;
+}
+function draw(){
+  $("#prog").innerHTML=prog.length?prog.map(b=>view(b,null)).join(""):`<span class="empty">Clique sur un bloc ci-dessus pour l’ajouter ici.</span>`;
+  $("#prog").classList.toggle("act",!act);
+  $("#cnt").textContent=`Blocs : ${count(prog)} / ${lv.max}`;
+  $("#scope").textContent=act?"Les nouveaux blocs vont dans la boucle au cadre jaune.":"Les nouveaux blocs vont à la fin du programme.";
+  lock();
+}
+function lock(){
+  document.querySelectorAll("[data-add],#run,#clear").forEach(b=>b.disabled=busy);
+  $("#exit").disabled=busy||!act;
+}
+function add(k){
+  if(busy)return;
+  if(count(prog)>=lv.max){say("Tu as utilisé tous tes blocs ! Supprime-en un (✕) ou cherche un programme plus court.","bad");return}
+  const b=k=="X"?{id:uid++,k,n:2,b:[]}:{id:uid++,k};
+  (act?act.b:prog).push(b);if(k=="X")act=b;draw();
+}
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+$("#prog").onclick=e=>{
+  if(busy)return;const t=e.target,d=t.dataset;
+  if(d.del){const id=+d.del;let tl,tb;walk(prog,(b,l)=>{if(b.id==id){tb=b;tl=l}});tl.splice(tl.indexOf(tb),1);
+    let ok=false;walk(prog,b=>{if(b===act)ok=true});if(!ok)act=null;draw();return}
+  if(d.m){const b=find(+d.m);if(b.n>1)b.n--;draw();return}
+  if(d.p){const b=find(+d.p);if(b.n<9)b.n++;draw();return}
+  const s=t.closest("[data-sel]");act=s&&+s.dataset.sel?find(+s.dataset.sel):null;draw();
+};
+$("#exit").onclick=()=>{if(act){act=owner(act);draw()}};
+$("#hint").onclick=()=>say("Indice : "+lv.h);
+$("#reset").onclick=()=>{tok++;busy=false;lock();reset();say("Le robot est revenu au départ.")};
+$("#clear").onclick=()=>{if(busy)return;prog=[];act=null;uid=1;[...(lv.pre||"")].forEach(c=>prog.push({id:uid++,k:c}));reset();draw();say("Programme effacé.")};
+
+function flat(l,o){for(const b of l){if(o.length>=400)return;if(b.k=="X")for(let i=0;i<b.n;i++)flat(b.b,o);else o.push(b.k)}}
+async function run(){
+  if(busy)return;reset();
+  const a=[];flat(prog,a);
+  if(!a.length){say("Ton programme est vide ! Ajoute des blocs.","bad");return}
+  const t=++tok;busy=true;lock();say("Le robot exécute ton programme…");
+  for(const c of a){
+    await sleep(420);if(t!==tok)return;
+    if(c=="F"){
+      const nx=bx+DX[bd],ny=by+DY[bd];
+      if(ny<0||ny>=lv.map.length||nx<0||nx>=lv.map[0].length||lv.map[ny][nx]=="#"){
+        $("#bot").classList.add("bump");busy=false;lock();
+        say("Aïe ! Le robot s’est cogné contre un mur. Corrige ton programme et réessaie !","bad");return}
+      bx=nx;by=ny;const e=$("#s"+bx+"_"+by);if(e){e.style.display="none";got.add(e.id)}
+    }else{ang+=c=="L"?-90:90;bd=(bd+(c=="L"?3:1))%4}
+    place();
+  }
+  await sleep(300);if(t!==tok)return;
+  busy=false;lock();
+  const flag=lv.map[by][bx]=="F",all=got.size==total;
+  if(flag&&all)win();
+  else say(!flag&&!all?"Le robot n’est pas sur le drapeau et il reste des étoiles. Réessaie !":!flag?"Le robot n’a pas atteint le drapeau. Il manque peut-être un bloc !":"Tu as oublié des étoiles ! Passe sur toutes les étoiles avant le drapeau.","bad");
+}
+$("#run").onclick=run;
+
+function win(){
+  const used=count(prog),r=used<=lv.par?3:used<=lv.par+2?2:1,last=li==L.length-1;
+  if(r>st[li])st[li]=r;save();say("Bravo, niveau réussi !","ok");
+  $("#modal").innerHTML=`<h2>${last?"🏆 Félicitations !":"🎉 Bravo !"}</h2><div class="s">${"★".repeat(r)}${"☆".repeat(3-r)}</div>
+  <p>Réussi avec <b>${used}</b> bloc${used>1?"s":""}. ${r<3?`Peux-tu y arriver avec ${lv.par} blocs ?`:"Programme parfait !"}</p>
+  ${last?`<p>Tu as terminé tous les niveaux : <b>${st.reduce((a,b)=>a+b,0)} / ${3*L.length}</b> étoiles. Tu es un vrai programmeur !</p>`:""}
+  <div class="row">${last?"":`<button class="grn" id="nx">Niveau suivant</button>`}<button class="org" id="rp">Rejouer</button><button id="mn">Menu</button></div>`;
+  $("#ov").hidden=false;
+  if(!last)$("#nx").onclick=()=>start(li+1);
+  $("#rp").onclick=()=>start(li);$("#mn").onclick=menu;
+}
+menu();
+</script>
+</body>
+</html>
