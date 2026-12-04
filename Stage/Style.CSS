@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;&display=swap');
+
+:root{
+    --cyan:#00ffff;
+    --cyan-dark:#00b8b8;
+
+    --yellow:#ffd000;
+    --orange:#ff9900;
+
+    --bg1:#000000;
+    --bg2:#071115;
+    --bg3:#0d1d24;
+
+    --glass:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    min-height:100%;
+}
+
+body{
+    min-height:60vh;
+
+    font-family:'Poppins',sans-serif;
+    color:white;
+    text-align:center;
+  
+    background:
+    radial-gradient(circle at top,
+    #081d24 0%,
+    #030609 35%,
+    #000000 100%);
+
+    overflow-x:hidden;
+}
+
+
+
+body::before{
+    content:"";
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at 30% 20%,
+    rgba(0,255,255,.08),
+    transparent 40%),
+
+    radial-gradient(circle at 70% 70%,
+    rgba(255,208,0,.08),
+    transparent 40%);
+
+    animation:bgMove 10s ease-in-out infinite alternate;
+
+    pointer-events:none;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translateY(-20px);
+    }
+    to{
+        transform:translateY(20px);
+    }
+}
+
+
+
+header{
+   header{
+    padding:80px 20px 40px;
+
+}
+
+header h1 {
+    font-size:;
+    font-weight:  700;
+    color: var(--cyan);
+    text-shadow: 
+        0 0 10px var(--cyan),
+        0 0 25px var(--cyan),
+        0 0 50px var(--cyan);
+    animation: glowTitle 4s infinite;
+}
+
+}
+
+@keyframes glowTitle{
+    50%{
+        text-shadow:
+        0 0 15px var(--cyan),
+        0 0 35px var(--cyan),
+        0 0 70px var(--cyan);
+    }
+}
+
+
+
+.card{
+    width:90%;
+    max-width:900px;
+
+    margin:30px auto;
+    padding:30px;
+
+    border-radius:24px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 0 20px rgba(0,255,255,.15),
+    0 0 60px rgba(0,255,255,.05);
+
+    transition:.4s;
+
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 30px rgba(0,255,255,.3),
+    0 0 80px rgba(0,255,255,.15);
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+    right:0;
+
+    height:2px;
+
+    background:
+    linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan),
+    transparent);
+}
+
+.card p{
+    line-height:1.8;
+    margin:10px 0;
+}
+
+
+
+h1,h2,h3{
+    color:var(--cyan);
+
+    text-shadow:
+    0 0 10px var(--cyan);
+}
+
+
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 28px;
+
+    text-decoration:none;
+    color:var(--cyan);
+
+    border:2px solid var(--cyan);
+
+    border-radius:999px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    background:rgba(0,255,255,.05);
+}
+
+.btn:hover{
+    background:var(--cyan);
+    color:black;
+
+    box-shadow:
+    0 0 15px var(--cyan),
+    0 0 30px var(--cyan),
+    0 0 50px var(--cyan);
+}
+
+.custom-discord{
+    max-width:450px;
+    margin:auto;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(0,255,255,.2);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(20px);
+
+    overflow:hidden;
+
+    padding:25px;
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,.15);
+}
+
+.server-name{
+    font-size:2rem;
+    font-weight:700;
+
+    color:var(--cyan);
+
+    margin-bottom:20px;
+}
+
+.server-logo{
+    width:120px;
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    margin-bottom:20px;
+
+    border:3px solid var(--cyan);
+
+    box-shadow:
+    0 0 20px var(--cyan);
+}
+
+.stats{
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border-radius:20px;
+
+    background:rgba(0,255,255,.08);
+}
+
+.stats div{
+    margin:8px 0;
+}
+
+.channels{
+    margin-bottom:20px;
+}
+
+.voice-channel{
+    padding:10px;
+
+    margin:8px 0;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.04);
+.join-button{
+    display:block;
+    text-decoration:none;
+    padding:15px;
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        #ffd000,
+        #ff9900
+    );
+    color:black;
+    font-weight:700;
+}
+
+ul, .sans-puces {
+    list-style-type: none;
+    padding-left: 0;
+}
